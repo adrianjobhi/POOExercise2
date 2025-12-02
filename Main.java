@@ -1,0 +1,29 @@
+import classes.Student;
+import classes.StudentService;
+import exceptions.CourseNotFoundException;
+import exceptions.StudentNotFoundException;
+
+public class Main {
+
+    public static void main(String[] args) {
+	    StudentService studentService = new StudentService();
+	    //TODO refactor this code to use encapsulation inside studentsService
+        studentService.addStudent(new Student( "Carlos", "1030", 31 ) );
+        studentService.addStudent(new Student( "Ian", "1040", 28 ) );
+        studentService.addStudent(new Student( "Elise", "1050", 26 ) );
+        studentService.addStudent(new Student( "Santiago", "1020", 33 ) );
+
+        try {
+            studentService.enrollStudents( "Math", "1030" );
+            studentService.enrollStudents( "Math", "1040" );
+            studentService.enrollStudents( "Art", "1050" );
+            studentService.enrollStudents( "Art", "1020" );
+        }catch(CourseNotFoundException | StudentNotFoundException e) {
+        	System.out.println(e.getMessage());
+        }
+        
+        studentService.showAllCourses();
+        studentService.showEnrolledStudents("Math");
+        studentService.showEnrolledStudents("Art");
+    }
+}
